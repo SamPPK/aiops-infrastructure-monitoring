@@ -200,3 +200,84 @@ git remote set-url origin \
 4. Complete the Prometheus integration milestone.
 5. Integrate Grafana with Prometheus.
 6. Build the first application monitoring dashboard.
+
+
+## 2026-11-18 — Grafana Integration and Initial Dashboard
+
+### Objective
+Integrate Grafana into the Docker-based monitoring platform, connect it to Prometheus, and create an initial API monitoring dashboard.
+
+### Implementation
+
+**1. Grafana deployment**
+- Added Grafana OSS to `docker-compose.yml`.
+- Exposed Grafana on port `3000`.
+- Configured persistent storage using the `grafana-data` Docker volume.
+- Configured Grafana to start after the Prometheus service.
+- Validated the Compose configuration using `docker compose config`.
+
+**2. Grafana health verification**
+- Started the Grafana container successfully.
+- Verified that the container was running.
+- Queried the Grafana health endpoint.
+
+Health verification:
+- Database status: `ok`
+- Grafana version: `13.0.2`
+- Container status: Running
+
+**3. Prometheus data source integration**
+- Added Prometheus as a Grafana data source.
+- Configured the internal Docker network URL: `http://prometheus:9090`.
+- Used Grafana's Save & Test operation to verify connectivity.
+- Data source connection: Successful.
+
+**4. Initial dashboard**
+- Created the dashboard: `AIOps Infrastructure Monitoring`.
+- Added an initial HTTP Request Rate visualization.
+- Used the PromQL expression:
+
+```promql
+sum by (endpoint) (
+  rate(http_requests_total[5m])
+)
+```
+
+- Configured the visualization as a time-series panel.
+- Used endpoint labels to distinguish API traffic.
+
+### Verification Evidence
+
+| Component | Result |
+|---|---|
+| FastAPI container | Healthy |
+| Prometheus container | Running |
+| Grafana container | Running |
+| Grafana health endpoint | Database OK |
+| Prometheus data source | Connection successful |
+| Initial monitoring dashboard | Created |
+| HTTP request-rate panel | Created |
+
+### Technical Decisions and Learnings
+
+- Grafana accesses Prometheus through Docker service DNS rather than `localhost`.
+- Prometheus remains responsible for metric collection and storage.
+- Grafana provides the visualization layer.
+- Prometheus counters should be transformed with `rate()` when monitoring request throughput.
+- Persistent Grafana storage is necessary to retain dashboard configuration across container recreation.
+
+### Known Issues and Observations
+
+- Grafana logs reported a permission error while attempting to update its bundled Elasticsearch plugin.
+- Grafana health checks and Prometheus integration succeeded despite this warning.
+- The Elasticsearch plugin warning remains unresolved and has not been confirmed to affect functionality.
+
+### Next Steps
+
+1. Add a total HTTP request panel.
+2. Add an HTTP request latency panel using the existing histogram metric.
+3. Improve dashboard layout and operational readability.
+4. Introduce Node Exporter for infrastructure-level metrics.
+5. Continue toward Alertmanager integration.
+
+----

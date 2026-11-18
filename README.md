@@ -138,6 +138,7 @@ docker compose ps
 | http://localhost:8000/metrics | Prometheus metrics |
 | http://localhost:9090/ | Prometheus interface |
 | http://localhost:9090/targets | Prometheus scrape target status |
+| http://localhost:3000 | Grafana interface |
 
 ### Stop the services
 
@@ -157,22 +158,29 @@ docker compose down -v
 
 | Component | Status |
 |---|---|
-| Docker environment | Verified operational |
-| FastAPI application | Implemented and tested |
-| Application health endpoint | Verified |
+| Docker environment | Implemented and verified |
+| FastAPI application | Implemented and verified |
+| Health endpoint | Verified |
 | HTTP request counter | Verified |
-| HTTP request-duration histogram | Instrumented |
-| Application Dockerfile | Implemented |
-| Docker Compose application service | Verified healthy |
-| Prometheus configuration | Syntax validated |
-| Prometheus runtime scraping | Pending verification |
-| Grafana dashboards | Planned |
+| HTTP request latency histogram | Instrumented |
+| Docker Compose API service | Verified healthy |
+| Prometheus configuration | Validated |
+| Prometheus service | Running |
+| Prometheus target discovery | Verified |
+| Prometheus scraping | Verified |
+| Application metrics ingestion | Verified |
+| Grafana service | Running and verified |
+| Grafana persistent volume | Configured |
+| Grafana–Prometheus integration | Verified |
+| Initial Grafana dashboard | Created |
+| HTTP request-rate panel | Created |
+| Total request panel | Planned |
+| Request latency panel | Planned |
 | Node Exporter | Planned |
 | Alertmanager | Planned |
 | OpenTelemetry | Planned |
 | ML anomaly detection | Planned |
-| Incident analysis | Planned |
-| Controlled remediation | Planned |
+| Incident analysis and remediation | Planned |
 
 ## Development Approach
 
