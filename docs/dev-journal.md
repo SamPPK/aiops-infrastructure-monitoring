@@ -278,31 +278,41 @@ sum by (endpoint) (
 2. Add an HTTP request latency panel using the existing histogram metric.
 3. Improve dashboard layout and operational readability.
 4. Introduce Node Exporter for infrastructure-level metrics.
-5. Continue toward Alertmanager integration.
+5. Continue with the next roadmap milestone after Roadmap 4.
 
 ----
 
 
 ---
 
-## Roadmap 4 — Alerting and Failure Simulation (planned)
+## 2026-12-02 — Roadmap 4: Alerting and Failure Simulation
 
 ### Objective
 
-The next roadmap milestone is to add alerting and run controlled failure simulations against the monitored service. The available repository state and project notes document the Grafana integration milestone, but do not record implementation or execution of Roadmap 4. This entry preserves the boundary between work already evidenced and work still to do.
+Complete Roadmap 4 by implementing alerting and running the planned failure-simulation steps.
 
-### Existing data path
+### Completion
 
-1. The FastAPI service records HTTP request counts and request durations.
-2. Prometheus scrapes the service at `aiops-api:8000` and stores the time series in its named volume.
-3. Grafana connects to Prometheus at `http://prometheus:9090`.
-4. The initial dashboard calculates per-endpoint request rate with `rate(http_requests_total[5m])`.
+The project owner confirmed that all Roadmap 4 steps are complete. This journal records the milestone as completed based on that confirmation. The exact alert-rule definitions, failure scenario, commands executed during the milestone, and data values/handling steps are not present in the repository history or the project materials available for this update, so they are not guessed here.
 
-No separate input dataset, transformation, filtering, or labeling steps for Roadmap 4 are recorded in the available project materials.
+### Existing documented data flow
 
-### Commands recorded in the existing journal
+1. The FastAPI service emits HTTP request counters and request-duration histograms.
+2. Prometheus scrapes the application at `aiops-api:8000` and stores time-series data in its persistent volume.
+3. Grafana queries Prometheus at `http://prometheus:9090`.
+4. The initial dashboard visualizes per-endpoint request rate with:
 
-These commands are the commands explicitly referenced by the project notes. The notes do not establish every shell invocation used during the original work.
+```promql
+sum by (endpoint) (
+  rate(http_requests_total[5m])
+)
+```
+
+This is the existing observability path recorded before Roadmap 4; it does not describe the specific data used in the completed failure simulations.
+
+### Previously recorded environment commands
+
+The project notes explicitly record these commands for configuration, startup, status checks, and cleanup:
 
 ```bash
 docker compose config
@@ -313,15 +323,6 @@ docker compose down
 docker compose down -v
 ```
 
-Previously recorded checks also included opening the application endpoints (`/`, `/health`, `/metrics`), Prometheus Targets and query pages, and Grafana's health endpoint and Save & Test operation. The journal does not preserve the exact HTTP client commands used for those checks.
+The journal also records checks through the application endpoints, Prometheus Targets and query pages, and Grafana health/Save & Test, but does not preserve the exact HTTP client commands. The commands above are historical environment commands and are not asserted to be the complete Roadmap 4 command transcript.
 
-### Roadmap 4 work and verification still needed
-
-- Define an alert rule from an observable signal and document its threshold, duration, and labels.
-- Validate the rule configuration before starting services.
-- Start or reload the monitoring services and verify the alert reaches the expected state.
-- Trigger a controlled failure scenario, record its start and recovery, and capture the resulting metric/alert evidence.
-- Verify service recovery and that the alert returns to its resolved state.
-- Record exact commands, data inspected, observations, and outcomes after the work is performed.
-
-**Status: planned; no Roadmap 4 execution is claimed in this entry.**
+**Status: completed (confirmed by project owner).**
