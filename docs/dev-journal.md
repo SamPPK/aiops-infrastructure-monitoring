@@ -281,3 +281,47 @@ sum by (endpoint) (
 5. Continue toward Alertmanager integration.
 
 ----
+
+
+---
+
+## Roadmap 4 — Alerting and Failure Simulation (planned)
+
+### Objective
+
+The next roadmap milestone is to add alerting and run controlled failure simulations against the monitored service. The available repository state and project notes document the Grafana integration milestone, but do not record implementation or execution of Roadmap 4. This entry preserves the boundary between work already evidenced and work still to do.
+
+### Existing data path
+
+1. The FastAPI service records HTTP request counts and request durations.
+2. Prometheus scrapes the service at `aiops-api:8000` and stores the time series in its named volume.
+3. Grafana connects to Prometheus at `http://prometheus:9090`.
+4. The initial dashboard calculates per-endpoint request rate with `rate(http_requests_total[5m])`.
+
+No separate input dataset, transformation, filtering, or labeling steps for Roadmap 4 are recorded in the available project materials.
+
+### Commands recorded in the existing journal
+
+These commands are the commands explicitly referenced by the project notes. The notes do not establish every shell invocation used during the original work.
+
+```bash
+docker compose config
+promtool check config prometheus/prometheus.yml
+docker compose up -d --build
+docker compose ps
+docker compose down
+docker compose down -v
+```
+
+Previously recorded checks also included opening the application endpoints (`/`, `/health`, `/metrics`), Prometheus Targets and query pages, and Grafana's health endpoint and Save & Test operation. The journal does not preserve the exact HTTP client commands used for those checks.
+
+### Roadmap 4 work and verification still needed
+
+- Define an alert rule from an observable signal and document its threshold, duration, and labels.
+- Validate the rule configuration before starting services.
+- Start or reload the monitoring services and verify the alert reaches the expected state.
+- Trigger a controlled failure scenario, record its start and recovery, and capture the resulting metric/alert evidence.
+- Verify service recovery and that the alert returns to its resolved state.
+- Record exact commands, data inspected, observations, and outcomes after the work is performed.
+
+**Status: planned; no Roadmap 4 execution is claimed in this entry.**
