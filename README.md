@@ -30,7 +30,7 @@ The initial implementation uses Docker Compose to simulate a small service envir
 | Application | Python, FastAPI |
 | Metrics instrumentation | Prometheus Client |
 | Metrics collection | Prometheus |
-| Visualization | Grafana (planned) |
+| Visualization | Grafana OSS (implemented; dashboard created) |
 | Infrastructure metrics | Node Exporter (planned) |
 | Alerting | Alertmanager (planned) |
 | Observability | OpenTelemetry (planned) |
@@ -64,7 +64,7 @@ The initial implementation uses Docker Compose to simulate a small service envir
                  └─────────────────────┘
 ```
 
-The application exposes HTTP request counters and request-duration histograms. Prometheus is configured to scrape the application metrics endpoint over the Docker Compose network. Successful scraping is pending runtime verification.
+The application exposes HTTP request counters and request-duration histograms. Prometheus is configured to scrape the application metrics endpoint over the Docker Compose network. Prometheus scraping and metric queries have been verified. Grafana connects to Prometheus and presents application metrics in dashboards.
 
 ### Planned architecture
 
@@ -169,26 +169,31 @@ docker compose down -v
 | Prometheus target discovery | Verified |
 | Prometheus scraping | Verified |
 | Application metrics ingestion | Verified |
-| Grafana service | Running and verified |
+| Grafana service | Running and verified (v13.0.2) |
 | Grafana persistent volume | Configured |
 | Grafana–Prometheus integration | Verified |
 | Initial Grafana dashboard | Created |
 | HTTP request-rate panel | Created |
-| Total request panel | Planned |
-| Request latency panel | Planned |
+| Total request panel | Created; last recorded value: 18 |
+| Histogram observations | Verified; 234 observations (all in the 5 ms bucket) |\n| p95 latency query | Verified; 0.00475 s (4.75 ms) |\n| Saved p95 dashboard panel | Not confirmed in the Roadmap 4 log |
 | Node Exporter | Planned |
-| Alerting and failure simulation (Roadmap 4) | Implemented and completed (per project owner) |
+| Alertmanager | Planned (not part of Roadmap 4) |
 | OpenTelemetry | Planned |
 | ML anomaly detection | Planned |
 | Incident analysis and remediation | Planned |
 
 
 
-## Roadmap 4 — Alerting and Failure Simulation
+## Roadmap 4 — Grafana Monitoring Dashboard
 
-**Status: completed.** The project owner confirmed that all Roadmap 4 steps have been completed. This milestone covers alerting and controlled failure simulation. The current repository snapshot and earlier journal entries do not preserve the exact alert rules, simulation steps, commands, dataset or metric values, so those implementation specifics are not reconstructed here.
+**Status: Grafana integration and the initial application dashboard were implemented.** Roadmap 4 connected Grafana to Prometheus and added request monitoring panels. The Roadmap 4 chat records Grafana OSS version 13.0.2, a successful Grafana health check (database status `ok`), and a successful Prometheus data-source check using `http://prometheus:9090`.
 
-The documented metrics flow is application HTTP requests → Prometheus counters and histograms → Prometheus scraping → Grafana queries and dashboards. The existing request-rate query is:
+### Work and data steps recorded
+
+1. Prometheus continued scraping the FastAPI `/metrics` endpoint and storing the request counter and duration histogram.
+2. Grafana was configured to use Prometheus at `http://prometheus:9090`.
+3. The `AIOps Infrastructure Monitoring` dashboard was created.
+4. An HTTP request-rate panel used:
 
 ```promql
 sum by (endpoint) (
@@ -196,7 +201,13 @@ sum by (endpoint) (
 )
 ```
 
-The journal contains these previously recorded environment and validation commands:
+5. A total-request panel was created; its last recorded value was **18**.
+6. The duration histogram was inspected: **234 observations**, all in the `le="0.005"` (5 ms) bucket.
+7. The p95 query returned **0.004750000000000001 seconds**, approximately **4.75 ms**. This is a histogram-based estimate. The Roadmap 4 log does not confirm that the p95 panel was saved to the dashboard.
+
+The next project milestone recorded in the roadmap chat is **Milestone 5: WSL2 infrastructure monitoring with Node Exporter**. Alerting and failure simulation are not Roadmap 4.
+
+Commands preserved in the project journal for this monitoring environment include:
 
 ```bash
 docker compose config
@@ -207,7 +218,7 @@ docker compose down
 docker compose down -v
 ```
 
-`docker compose down -v` removes persisted Prometheus data. Roadmap 4 execution details should be added to the journal when its exact command and data notes are available.
+The Roadmap 4 log also records Grafana UI actions (configure the Prometheus data source and use Save & Test; create the dashboard and panels). It does not preserve a fuller shell-command transcript for those UI steps.
 
 ## Development Approach
 
@@ -239,6 +250,6 @@ Engineering progress, troubleshooting notes, implementation decisions, and miles
 
 ## Project Status
 
-This project is under active development. Roadmap 4 (alerting and failure simulation) has been completed; subsequent milestones remain in progress.
+This project is under active development. Roadmap 4 (Grafana monitoring dashboard) is implemented; the next recorded milestone is WSL2 monitoring with Node Exporter.
 
 More capabilities will be documented as they are implemented and verified.
