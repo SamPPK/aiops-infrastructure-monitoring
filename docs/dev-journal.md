@@ -165,42 +165,25 @@ git remote set-url origin \
 
 ### Verified
 
-- Docker environment operational.
-- FastAPI application running in a container.
-- Application health endpoint responding successfully.
-- Prometheus-compatible application metrics exposed.
-- Application Docker Compose health check passing.
-- Prometheus configuration syntax validated.
-- GitHub repository created and initial project history pushed.
+- Docker environment and FastAPI application are operational.
+- Prometheus configuration, target discovery, scraping, and application metrics were verified.
+- Grafana health check passed (version 13.0.2; database status `ok`).
+- Grafana's Prometheus data source passed Save & Test.
+- The `AIOps Infrastructure Monitoring` dashboard and request-rate and total-request panels were created.
+- The total-request panel last showed 18.
+- The HTTP request-duration histogram had 234 observations, all in the 5 ms bucket.
+- The p95 latency query returned approximately 4.75 ms.
 
-### Awaiting verification
+### Next milestone
 
-- Prometheus container running successfully.
-- Prometheus `aiops-api` scrape target reporting `UP`.
-- Prometheus queries returning application metrics.
+- Milestone 5: monitor WSL2 host infrastructure with Node Exporter.
 
-### Not yet implemented
+### Still planned
 
-- Grafana dashboards.
-- Node Exporter.
-- Alertmanager.
-- OpenTelemetry integration.
-- ML-based anomaly detection.
-- Incident classification and root-cause analysis.
-- Controlled remediation.
-- Recovery verification.
+- Node Exporter, Alertmanager, OpenTelemetry, ML anomaly detection, incident analysis, controlled remediation, and recovery verification.
+- The Roadmap 4 chat verifies the p95 query result but does not confirm that its dashboard panel was saved.
 
 ---
-
-## Next Development Tasks
-
-1. Confirm both API and Prometheus containers are running.
-2. Verify the `aiops-api` target is `UP` in Prometheus.
-3. Query `up{job="aiops-api"}` and `http_requests_total`.
-4. Complete the Prometheus integration milestone.
-5. Integrate Grafana with Prometheus.
-6. Build the first application monitoring dashboard.
-
 
 ## 2026-11-18 — Grafana Integration and Initial Dashboard
 
