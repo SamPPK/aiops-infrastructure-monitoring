@@ -226,12 +226,12 @@ Development is organized into incremental milestones:
 
 1. Containerized application and foundational infrastructure.
 2. Metrics collection and observability.
-3. Infrastructure monitoring and visualization.
-4. Alerting and failure simulation.
-5. Machine-learning-based anomaly detection.
-6. Incident analysis and root-cause investigation.
-7. Controlled remediation and recovery verification.
-8. Integration, testing, and documentation.
+3. Service monitoring foundation with FastAPI and Prometheus.
+4. Grafana monitoring dashboard (completed).
+5. WSL2 infrastructure monitoring with Node Exporter (next).
+6. Machine-learning-based anomaly detection.
+7. Incident analysis and root-cause investigation.
+8. Controlled remediation, recovery verification, integration, testing, and documentation.
 
 Each milestone should include implementation evidence, validation results, and documentation.
 
