@@ -285,22 +285,20 @@ sum by (endpoint) (
 
 ---
 
-## 2026-12-02 — Roadmap 4: Alerting and Failure Simulation
+## Roadmap 4 — Grafana Monitoring Dashboard
 
 ### Objective
 
-Complete Roadmap 4 by implementing alerting and running the planned failure-simulation steps.
+Connect Grafana to Prometheus and build an application monitoring dashboard for request volume and latency.
 
-### Completion
+### Implementation steps recorded
 
-The project owner confirmed that all Roadmap 4 steps are complete. This journal records the milestone as completed based on that confirmation. The exact alert-rule definitions, failure scenario, commands executed during the milestone, and data values/handling steps are not present in the repository history or the project materials available for this update, so they are not guessed here.
-
-### Existing documented data flow
-
-1. The FastAPI service emits HTTP request counters and request-duration histograms.
-2. Prometheus scrapes the application at `aiops-api:8000` and stores time-series data in its persistent volume.
-3. Grafana queries Prometheus at `http://prometheus:9090`.
-4. The initial dashboard visualizes per-endpoint request rate with:
+1. Added Grafana OSS to the Docker Compose monitoring environment and exposed port `3000`.
+2. Configured persistent Grafana storage.
+3. Verified the Grafana health endpoint: database status `ok`, version `13.0.2`, container running.
+4. Added Prometheus as a Grafana data source with internal URL `http://prometheus:9090`; Save & Test succeeded.
+5. Created the `AIOps Infrastructure Monitoring` dashboard.
+6. Created the HTTP request-rate panel using:
 
 ```promql
 sum by (endpoint) (
@@ -308,11 +306,15 @@ sum by (endpoint) (
 )
 ```
 
-This is the existing observability path recorded before Roadmap 4; it does not describe the specific data used in the completed failure simulations.
+7. Created a total-request panel; the recorded value was **18**.
+8. Inspected the request-duration histogram: **234 observations**, all in bucket `le="0.005"`.
+9. Verified the p95 latency query result: `0.004750000000000001` seconds (approximately **4.75 ms**). Histogram quantiles are estimates based on bucket data; this result is consistent with all observations falling in the 5 ms bucket.
 
-### Previously recorded environment commands
+The Roadmap 4 log does not confirm whether the p95 visualization was saved as a dashboard panel. Keep that status distinct from the verified query result.
 
-The project notes explicitly record these commands for configuration, startup, status checks, and cleanup:
+### Commands recorded
+
+The development journal preserves these commands from the project environment:
 
 ```bash
 docker compose config
@@ -323,6 +325,16 @@ docker compose down
 docker compose down -v
 ```
 
-The journal also records checks through the application endpoints, Prometheus Targets and query pages, and Grafana health/Save & Test, but does not preserve the exact HTTP client commands. The commands above are historical environment commands and are not asserted to be the complete Roadmap 4 command transcript.
+Grafana setup and dashboard work also used the browser UI: add the Prometheus data source, run Save & Test, create the dashboard and panels, and inspect Prometheus metrics. The Roadmap 4 chat does not preserve additional exact shell commands or the exact PromQL used for the total-request and p95 panels; those are not reconstructed here.
 
-**Status: completed (confirmed by project owner).**
+### Decisions and observations
+
+- Grafana queries Prometheus through Docker service DNS at `http://prometheus:9090`.
+- Prometheus collects and stores metrics; Grafana visualizes them.
+- The request-rate panel applies `rate()` to the cumulative counter and groups results by endpoint.
+- A Grafana log showed a non-blocking permission warning while updating its bundled Elasticsearch plugin. Grafana health and Prometheus integration still passed.
+- Alerting and failure simulation are not part of this Roadmap 4 milestone.
+
+### Result and next step
+
+**Roadmap 4: Grafana integration and the initial monitoring dashboard implemented.** The next milestone recorded in the project chat is **Milestone 5: WSL2 infrastructure monitoring with Node Exporter**.
