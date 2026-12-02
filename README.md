@@ -177,7 +177,7 @@ docker compose down -v
 | Total request panel | Planned |
 | Request latency panel | Planned |
 | Node Exporter | Planned |
-| Alertmanager | Planned (roadmap 4) |
+| Alerting and failure simulation (Roadmap 4) | Implemented and completed (per project owner) |
 | OpenTelemetry | Planned |
 | ML anomaly detection | Planned |
 | Incident analysis and remediation | Planned |
@@ -186,9 +186,9 @@ docker compose down -v
 
 ## Roadmap 4 — Alerting and Failure Simulation
 
-Roadmap milestone 4 is the next planned phase: define alert rules and exercise them with controlled failure scenarios. The repository and project notes available for this update do not contain evidence that alerting rules, Alertmanager, failure simulations, or a new dataset have been implemented. These items remain planned until they are run and verified.
+**Status: completed.** The project owner confirmed that all Roadmap 4 steps have been completed. This milestone covers alerting and controlled failure simulation. The current repository snapshot and earlier journal entries do not preserve the exact alert rules, simulation steps, commands, dataset or metric values, so those implementation specifics are not reconstructed here.
 
-The current recorded data path is application HTTP requests → Prometheus counters and histograms → Prometheus scraping → Grafana queries and dashboards. The initial Grafana request-rate panel uses:
+The documented metrics flow is application HTTP requests → Prometheus counters and histograms → Prometheus scraping → Grafana queries and dashboards. The existing request-rate query is:
 
 ```promql
 sum by (endpoint) (
@@ -196,18 +196,18 @@ sum by (endpoint) (
 )
 ```
 
-Commands already recorded in the development journal:
+The journal contains these previously recorded environment and validation commands:
 
 ```bash
 docker compose config
+promtool check config prometheus/prometheus.yml
 docker compose up -d --build
 docker compose ps
-promtool check config prometheus/prometheus.yml
 docker compose down
 docker compose down -v
 ```
 
-The last command removes the persisted Prometheus data volume. See the development journal for the milestone-by-milestone evidence and the planned validation sequence.
+`docker compose down -v` removes persisted Prometheus data. Roadmap 4 execution details should be added to the journal when its exact command and data notes are available.
 
 ## Development Approach
 
@@ -239,6 +239,6 @@ Engineering progress, troubleshooting notes, implementation decisions, and miles
 
 ## Project Status
 
-This project is under active development. The initial application and containerization foundation have been established. Monitoring integration is the current development focus.
+This project is under active development. Roadmap 4 (alerting and failure simulation) has been completed; subsequent milestones remain in progress.
 
 More capabilities will be documented as they are implemented and verified.
