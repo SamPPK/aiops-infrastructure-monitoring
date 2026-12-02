@@ -4,7 +4,7 @@ A containerized infrastructure monitoring and AIOps engineering project focused 
 
 ## Project Overview
 
-The Intelligent Infrastructure Operations Platform (IIOP) is an engineering portfolio project designed to explore how monitoring, observability, machine learning, and automation can work together to improve infrastructure operations.
+The AIOps-Infrastructure-Monitoring Project is an engineering portfolio project designed to explore how monitoring, observability, machine learning, and automation can work together to improve infrastructure operations.
 
 The platform follows this operational lifecycle:
 
