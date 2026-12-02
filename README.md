@@ -1,4 +1,4 @@
-# Intelligent Infrastructure Operations Platform (IIOP)
+# AIOps-Infrastructure-Monitoring Project
 
 A containerized infrastructure monitoring and AIOps engineering project focused on observing application and infrastructure health, detecting abnormal behavior, analyzing incidents, and performing controlled remediation.
 
