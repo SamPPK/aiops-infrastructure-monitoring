@@ -177,10 +177,37 @@ docker compose down -v
 | Total request panel | Planned |
 | Request latency panel | Planned |
 | Node Exporter | Planned |
-| Alertmanager | Planned |
+| Alertmanager | Planned (roadmap 4) |
 | OpenTelemetry | Planned |
 | ML anomaly detection | Planned |
 | Incident analysis and remediation | Planned |
+
+
+
+## Roadmap 4 — Alerting and Failure Simulation
+
+Roadmap milestone 4 is the next planned phase: define alert rules and exercise them with controlled failure scenarios. The repository and project notes available for this update do not contain evidence that alerting rules, Alertmanager, failure simulations, or a new dataset have been implemented. These items remain planned until they are run and verified.
+
+The current recorded data path is application HTTP requests → Prometheus counters and histograms → Prometheus scraping → Grafana queries and dashboards. The initial Grafana request-rate panel uses:
+
+```promql
+sum by (endpoint) (
+  rate(http_requests_total[5m])
+)
+```
+
+Commands already recorded in the development journal:
+
+```bash
+docker compose config
+docker compose up -d --build
+docker compose ps
+promtool check config prometheus/prometheus.yml
+docker compose down
+docker compose down -v
+```
+
+The last command removes the persisted Prometheus data volume. See the development journal for the milestone-by-milestone evidence and the planned validation sequence.
 
 ## Development Approach
 
